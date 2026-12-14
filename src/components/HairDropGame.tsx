@@ -438,20 +438,6 @@ export default function HairDropGame() {
         )}
       </div>
 
-      <section className="mt-5">
-        <h2 className="mb-2 text-center text-sm text-[#a17f8f]">ลำดับการรวมร่าง</h2>
-        <div className="flex flex-wrap items-center justify-center gap-1">
-          {DROP_TIERS.map((t, i) => (
-            <div key={t.th} className="flex items-center gap-1" title={t.th}>
-              <PieceIcon tier={i} size={18 + i * 2.6} />
-              {i < LAST && <span className="text-xs text-[#e3b6c8]">›</span>}
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 text-center text-xs text-[#c9a3b5]">
-          {DROP_TIERS.map((t) => t.th).join(" › ")}
-        </p>
-      </section>
     </main>
   );
 }
