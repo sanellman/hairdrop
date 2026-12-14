@@ -27,19 +27,135 @@ body {
   font-family: var(--font-yomogi), sans-serif;
 }
 
-/* Card slides out of the camera, then settles at a slight tilt. */
+/* ---------- Cheki motion ---------- */
+
+/* Pointer-follow 3D tilt (vars set from JS on .cheki-stage). */
+.cheki-stage {
+  perspective: 900px;
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 30%;
+  --glare: 0;
+}
+
+.cheki-hover {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+.cheki-glare {
+  opacity: var(--glare);
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.55), transparent 55%);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.3s;
+}
+
+/* Gentle floating while waiting for the first shot. */
+.cheki-idle {
+  animation: idle-float 3s ease-in-out infinite;
+}
+
+@keyframes idle-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+/* Shuffling: the card jitters like a camera about to fire. */
+.cheki-shake {
+  animation: shake 0.14s linear infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(0, 0) rotate(-1.5deg) scale(0.97); }
+  25% { transform: translate(-3px, 1px) rotate(1.5deg) scale(0.97); }
+  50% { transform: translate(2px, -2px) rotate(-1deg) scale(0.97); }
+  75% { transform: translate(-1px, 2px) rotate(2deg) scale(0.97); }
+  100% { transform: translate(0, 0) rotate(-1.5deg) scale(0.97); }
+}
+
+/* Scanline sweep over the flickering preview. */
+.cheki-scan {
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+  background-size: 100% 40%;
+  background-repeat: no-repeat;
+  animation: scan 0.5s linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes scan {
+  from { background-position: 0 -60%; }
+  to { background-position: 0 160%; }
+}
+
+.cheki-cheese {
+  animation: pop-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both, bob 0.6s 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes pop-in {
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes bob {
+  from { transform: translateX(-50%) translateY(0); }
+  to { transform: translateX(-50%) translateY(-5px); }
+}
+
+.cheki-dots::after {
+  content: "";
+  animation: dots 0.9s steps(4) infinite;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+
+.cheki-wiggle {
+  display: inline-block;
+  animation: wiggle 0.25s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(15deg); }
+}
+
+/* Shutter flash across the whole screen. */
+.cheki-flash {
+  opacity: 0;
+  animation: flash 0.5s ease-out;
+}
+
+@keyframes flash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* Card pops out of the camera, overshoots, and settles at a slight tilt. */
 .cheki-eject {
   transform: rotate(var(--tilt, 0deg));
-  animation: eject 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  animation: eject 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 @keyframes eject {
-  from {
-    transform: translateY(-40px) rotate(calc(var(--tilt, 0deg) - 6deg));
+  0% {
+    transform: translateY(-60px) scale(0.6) rotate(calc(var(--tilt, 0deg) - 12deg));
     opacity: 0;
   }
-  to {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
+  45% {
+    transform: translateY(8px) scale(1.08) rotate(calc(var(--tilt, 0deg) + 4deg));
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-4px) scale(0.98) rotate(calc(var(--tilt, 0deg) - 2deg));
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
     opacity: 1;
   }
 }
@@ -47,21 +163,46 @@ body {
 /* Instant-photo "developing" fade. */
 .cheki-develop {
   opacity: 0;
-  animation: develop 1.6s ease-out;
+  animation: develop 1.6s 0.15s ease-out both;
 }
 
 @keyframes develop {
-  from {
-    opacity: 1;
-  }
-  to {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Hearts & stars bursting out from the card. */
+.cheki-particle {
+  opacity: 0;
+  animation: burst 1.1s cubic-bezier(0.15, 0.8, 0.3, 1) both;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(0.2) rotate(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 30px)) scale(1) rotate(var(--rot));
     opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cheki-eject,
-  .cheki-develop {
+  .cheki-develop,
+  .cheki-idle,
+  .cheki-shake,
+  .cheki-scan,
+  .cheki-particle,
+  .cheki-flash,
+  .cheki-wiggle {
     animation: none;
+  }
+  .cheki-particle,
+  .cheki-flash {
+    display: none;
+  }
+  .cheki-hover {
+    transform: none;
   }
 }

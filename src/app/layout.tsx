@@ -8,7 +8,7 @@ const yomogi = Yomogi({ variable: "--font-yomogi", subsets: ["latin"], weight: "
 
 export const metadata: Metadata = {
   title: "สุ่มทรงผมผู้หญิง | Hair Cheki",
-  description: "สุ่มทรงผมผู้หญิงแบบเชกิ: ทรงผม หน้าม้า สีผม และเครื่องประดับ",
+  description: "สุ่มทรงผมแบบเชกิ: ทวินเทล หางม้า มวย เปีย และอีกมากมาย ทั้งผมสั้น กลาง ยาว",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
