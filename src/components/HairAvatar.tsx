@@ -395,6 +395,98 @@ function sideLock(length: Length) {
   return `M54,96 C58,104 62,116 64,128 C65,140 64,150 62,${s} C58,${s - 8} 55,${s - 20} 54,${s - 30} C52,130 52,110 54,96 Z`;
 }
 
+/**
+ * Try-out switch: true draws a full-body chibi (big head, tiny body with dress, legs and shoes);
+ * false goes back to the head-and-shoulders bust.
+ */
+const FULL_BODY = true;
+
+/** Shrinks the head (drawn in bust coordinates) so a whole little body fits under it. */
+const HEAD_TRANSFORM = FULL_BODY ? "translate(100 30) scale(0.8) translate(-100 -46)" : undefined;
+
+/** Head-and-shoulders: lavender lace dress tucked right under the chin. */
+function Bust() {
+  return (
+    <>
+        {/* lavender lace dress: small chibi body tucked right under the chin */}
+        <path d="M44,240 C46,200 70,178 100,176 C130,178 154,200 156,240 Z" fill="#cfbbe4" stroke="#b7a1d2" strokeWidth={1.2} />
+        <Mirror>
+          <path d="M40,240 C36,214 46,192 66,190 C76,198 78,222 72,240 Z" fill="#dacaee" stroke="#b7a1d2" strokeWidth={1.2} />
+        </Mirror>
+        <g fill="#ffffff" opacity={0.85}>
+          <circle cx={52} cy={226} r={1.6} />
+          <circle cx={62} cy={206} r={1.4} />
+          <circle cx={148} cy={222} r={1.6} />
+          <circle cx={138} cy={204} r={1.4} />
+          <circle cx={128} cy={234} r={1.5} />
+          <circle cx={74} cy={234} r={1.5} />
+        </g>
+        <path d="M84,176 C83,194 90,206 100,208 C110,206 117,194 116,176 Z" fill="#fffafd" stroke="#eadcef" strokeWidth={1} />
+        <path
+          d="M84,178 C83,196 90,208 100,210 C110,208 117,196 116,178"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth={3.6}
+          strokeDasharray="0.1 4.6"
+          strokeLinecap="round"
+        />
+        <g fill="#1f171b">
+          <path d="M100,182 L90,177 L91,188 Z" />
+          <path d="M100,182 L110,177 L109,188 Z" />
+          <path d="M99,183 L95,204 L97.5,205 L100,186 Z M101,183 L105,204 L102.5,205 L100,186 Z" />
+          <circle cx={100} cy={182} r={2.4} />
+        </g>
+      <path d="M90,156 L90,178 C95,182 105,182 110,178 L110,156 Z" fill="#fbd9c8" />
+    </>
+  );
+}
+
+/** Full-body chibi: tiny lavender lace dress, stubby arms, white socks and black strap shoes. */
+function FullBody() {
+  return (
+    <>
+      <ellipse cx={100} cy={229} rx={28} ry={3.5} fill="#000" opacity={0.08} />
+      {/* legs, socks, shoes */}
+      <Mirror>
+        <path d="M88,204 L88,224 L96,224 L96,204 Z" fill="#ffe8dc" />
+        <path d="M88,214 L96,214 L96,224 L88,224 Z" fill="#ffffff" stroke="#eadcef" strokeWidth={0.8} />
+        <ellipse cx={91} cy={226} rx={7} ry={3.8} fill="#2a2026" />
+        <path d="M88,222 L95,222" stroke="#2a2026" strokeWidth={1.4} strokeLinecap="round" />
+      </Mirror>
+      {/* arms */}
+      <Mirror>
+        <path d="M86,134 C78,140 72,154 72,166 C72,172 79,173 80,167 C81,156 86,146 90,140 Z" fill="#dacaee" stroke="#b7a1d2" strokeWidth={1} />
+        <circle cx={76} cy={170} r={4.6} fill="#ffe8dc" stroke="#f0cbb8" strokeWidth={0.8} />
+        <ellipse cx={85} cy={137} rx={8} ry={6.5} fill="#dacaee" stroke="#b7a1d2" strokeWidth={1} />
+      </Mirror>
+      {/* neck + dress */}
+      <path d="M95,118 L95,132 L105,132 L105,118 Z" fill="#fbd9c8" />
+      <path
+        d="M88,130 C81,132 79,140 79,150 C75,170 65,190 60,204 C80,211 120,211 140,204 C135,190 125,170 121,150 C121,140 119,132 112,130 Z"
+        fill="#cfbbe4"
+        stroke="#b7a1d2"
+        strokeWidth={1.1}
+      />
+      <path d="M70,182 Q100,190 130,182" fill="none" stroke="#ffffff" strokeWidth={2.6} strokeDasharray="0.1 4" strokeLinecap="round" />
+      <path d="M61,205 C80,212 120,212 139,205" fill="none" stroke="#ffffff" strokeWidth={3.4} strokeDasharray="0.1 4.4" strokeLinecap="round" />
+      <g fill="#ffffff" opacity={0.85}>
+        <circle cx={84} cy={166} r={1.3} />
+        <circle cx={116} cy={170} r={1.3} />
+        <circle cx={76} cy={194} r={1.3} />
+        <circle cx={124} cy={196} r={1.3} />
+        <circle cx={100} cy={196} r={1.3} />
+      </g>
+      <path d="M90,130 C90,142 94,150 100,152 C106,150 110,142 110,130 Z" fill="#fffafd" stroke="#eadcef" strokeWidth={0.9} />
+      <g fill="#1f171b">
+        <path d="M100,135 L93,131 L93.5,139 Z" />
+        <path d="M100,135 L107,131 L106.5,139 Z" />
+        <path d="M99.3,136 L96.5,150 L98.2,150.6 L100,138 Z M100.7,136 L103.5,150 L101.8,150.6 L100,138 Z" />
+        <circle cx={100} cy={135} r={1.8} />
+      </g>
+    </>
+  );
+}
+
 export default function HairAvatar({ look }: { look: Look }) {
   const gid = useId();
   const { behind, back, front, tucked } = hairLayers(look.style.id, look.length);
@@ -422,83 +514,57 @@ export default function HairAvatar({ look }: { look: Look }) {
         <circle cx={30} cy={110} r={1.8} />
       </g>
 
-      <g {...hairProps}>
+      <g {...hairProps} transform={HEAD_TRANSFORM}>
         {behind}
         <path d={CAP} />
       </g>
 
-      {/* lavender lace dress: small chibi body tucked right under the chin */}
-      <path d="M44,240 C46,200 70,178 100,176 C130,178 154,200 156,240 Z" fill="#cfbbe4" stroke="#b7a1d2" strokeWidth={1.2} />
-      <Mirror>
-        <path d="M40,240 C36,214 46,192 66,190 C76,198 78,222 72,240 Z" fill="#dacaee" stroke="#b7a1d2" strokeWidth={1.2} />
-      </Mirror>
-      <g fill="#ffffff" opacity={0.85}>
-        <circle cx={52} cy={226} r={1.6} />
-        <circle cx={62} cy={206} r={1.4} />
-        <circle cx={148} cy={222} r={1.6} />
-        <circle cx={138} cy={204} r={1.4} />
-        <circle cx={128} cy={234} r={1.5} />
-        <circle cx={74} cy={234} r={1.5} />
-      </g>
-      <path d="M84,176 C83,194 90,206 100,208 C110,206 117,194 116,176 Z" fill="#fffafd" stroke="#eadcef" strokeWidth={1} />
-      <path
-        d="M84,178 C83,196 90,208 100,210 C110,208 117,196 116,178"
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth={3.6}
-        strokeDasharray="0.1 4.6"
-        strokeLinecap="round"
-      />
-      <g fill="#1f171b">
-        <path d="M100,182 L90,177 L91,188 Z" />
-        <path d="M100,182 L110,177 L109,188 Z" />
-        <path d="M99,183 L95,204 L97.5,205 L100,186 Z M101,183 L105,204 L102.5,205 L100,186 Z" />
-        <circle cx={100} cy={182} r={2.4} />
-      </g>
+      {FULL_BODY ? <FullBody /> : <Bust />}
 
-      <g {...hairProps}>{back}</g>
+      <g transform={HEAD_TRANSFORM}>
+        <g {...hairProps}>{back}</g>
 
-      {/* short neck + round chibi face (same proportions as the app logo) */}
-      <path d="M90,156 L90,178 C95,182 105,182 110,178 L110,156 Z" fill="#fbd9c8" />
-      <ellipse cx={100} cy={124} rx={42} ry={40} fill="#ffe8dc" />
+        {/* round chibi face (same proportions as the app logo) */}
+        <ellipse cx={100} cy={124} rx={42} ry={40} fill="#ffe8dc" />
 
-      {/* chibi face, same style as the app logo: big glossy eyes, round blush, little smile */}
-      <g fill="#2b1c22">
-        <ellipse cx={83} cy={126} rx={7.5} ry={9.5} />
-        <ellipse cx={117} cy={126} rx={7.5} ry={9.5} />
-      </g>
-      <g fill="#ffffff">
-        <circle cx={85.8} cy={122} r={3} />
-        <circle cx={119.8} cy={122} r={3} />
-        <circle cx={80.5} cy={130.5} r={1.2} />
-        <circle cx={114.5} cy={130.5} r={1.2} />
-      </g>
-      <g fill="#ff8fb0" opacity={0.75}>
-        <ellipse cx={73} cy={140} rx={8.5} ry={4.8} />
-        <ellipse cx={127} cy={140} rx={8.5} ry={4.8} />
-      </g>
-      <path d="M95,145 Q100,150.5 105,145" fill="none" stroke="#d9647d" strokeWidth={2.2} strokeLinecap="round" />
-
-      {tucked && (
-        <g fill="#ffe8dc" stroke="#ebbfa8" strokeWidth={1.2}>
-          <path d="M139,114 C146,110 150,120 147,128 C145,134 141,136 138,134" />
-          <path d="M141,119 C144,121 144,126 141,129" fill="none" />
+        {/* chibi face, same style as the app logo: big glossy eyes, round blush, little smile */}
+        <g fill="#2b1c22">
+          <ellipse cx={83} cy={126} rx={7.5} ry={9.5} />
+          <ellipse cx={117} cy={126} rx={7.5} ry={9.5} />
         </g>
-      )}
+        <g fill="#ffffff">
+          <circle cx={85.8} cy={122} r={3} />
+          <circle cx={119.8} cy={122} r={3} />
+          <circle cx={80.5} cy={130.5} r={1.2} />
+          <circle cx={114.5} cy={130.5} r={1.2} />
+        </g>
+        <g fill="#ff8fb0" opacity={0.75}>
+          <ellipse cx={73} cy={140} rx={8.5} ry={4.8} />
+          <ellipse cx={127} cy={140} rx={8.5} ry={4.8} />
+        </g>
+        <path d="M95,145 Q100,150.5 105,145" fill="none" stroke="#d9647d" strokeWidth={2.2} strokeLinecap="round" />
 
-      <g {...hairProps}>
-        <path d={sideLock(look.length)} />
-        {!tucked && (
-          <Right>
-            <path d={sideLock(look.length)} />
-          </Right>
+        {tucked && (
+          <g fill="#ffe8dc" stroke="#ebbfa8" strokeWidth={1.2}>
+            <path d="M139,114 C146,110 150,120 147,128 C145,134 141,136 138,134" />
+            <path d="M141,119 C144,121 144,126 141,129" fill="none" />
+          </g>
         )}
-        <path d={BANGS} />
-      </g>
-      {/* hair shine, like the logo */}
-      <path d="M68,66 Q100,54 132,66" fill="none" stroke="#ffffff" strokeOpacity={0.35} strokeWidth={3} strokeLinecap="round" />
 
-      {front}
+        <g {...hairProps}>
+          <path d={sideLock(look.length)} />
+          {!tucked && (
+            <Right>
+              <path d={sideLock(look.length)} />
+            </Right>
+          )}
+          <path d={BANGS} />
+        </g>
+        {/* hair shine, like the logo */}
+        <path d="M68,66 Q100,54 132,66" fill="none" stroke="#ffffff" strokeOpacity={0.35} strokeWidth={3} strokeLinecap="round" />
+
+        {front}
+      </g>
     </svg>
   );
 }

@@ -16,6 +16,8 @@ import {
 
 const FILTERS: (Length | "all")[] = ["all", "short", "medium", "long"];
 const HISTORY_MAX = 10;
+/** The "all hairstyles" gallery at the bottom of the page; hidden for now. */
+const SHOW_GALLERY = false;
 const ROLL_MS = 1100;
 const PARTICLE_CHARS = ["♡", "♥", "★", "✦", "✿", "♪"];
 const PARTICLE_COLORS = ["#ff6b9a", "#ff9ecb", "#ffd166", "#b28dff", "#7ec8ff", "#ff8a65"];
@@ -181,27 +183,29 @@ export default function Generator() {
         </section>
       )}
 
-      <section className="mt-12">
-        <h2 className="mb-1 text-lg font-medium text-[#5b3a4b]">ตัวอย่างทรงผมทั้งหมด ({HAIRSTYLES.length} แบบ)</h2>
-        <p className="mb-4 text-sm text-[#a17f8f]">กดที่ทรงไหนก็ได้ เพื่อถ่ายเชกิทรงนั้น (ความยาวผมจะเป็นตามที่เลือกไว้ ถ้าทรงนั้นทำได้)</p>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5">
-          {HAIRSTYLES.map((h, i) => (
-            <button
-              key={h.id}
-              onClick={() => {
-                shoot(h);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className={`rounded-md bg-white p-2 pb-3 text-left shadow-sm ring-1 transition hover:-translate-y-1 hover:shadow-md ${
-                look?.style.id === h.id ? "ring-2 ring-[#ff6b9a]" : "ring-[#f3dbe5]"
-              }`}
-            >
-              <div className="relative aspect-[200/240] overflow-hidden rounded-[3px]">
-                {h.photo ? (
-                  <Image src={h.photo} alt={h.th} fill sizes="200px" className="object-cover" />
-                ) : (
-                  <HairAvatar look={sampleLook(h, i)} />
-                )}
+      {SHOW_GALLERY && (
+        <section className="mt-12">
+          <h2 className="mb-1 text-lg font-medium text-[#5b3a4b]">ตัวอย่างทรงผมทั้งหมด ({HAIRSTYLES.length} แบบ)</h2>
+          <p className="mb-4 text-sm text-[#a17f8f]">กดที่ทรงไหนก็ได้ เพื่อถ่ายเชกิทรงนั้น (ความยาวผมจะเป็นตามที่เลือกไว้ ถ้าทรงนั้นทำได้)</p>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5">
+            {HAIRSTYLES.map((h, i) => (
+              <button
+                key={h.id}
+                onClick={() => {
+                  shoot(h);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className={`rounded-md bg-white p-2 pb-3 text-left shadow-sm ring-1 transition hover:-translate-y-1 hover:shadow-md ${
+                  look?.style.id === h.id ? "ring-2 ring-[#ff6b9a]" : "ring-[#f3dbe5]"
+                }`}
+              >
+                <div className="relative aspect-[200/240] overflow-hidden rounded-[3px]">
+                  {h.photo ? (
+                    <Image src={h.photo} alt={h.th} fill sizes="200px" className="object-cover" />
+                  ) : (
+                    <HairAvatar look={sampleLook(h, i)} />
+          
+      )}
                 <span className="absolute top-1.5 left-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[11px] text-[#b07a93]">
                   {h.lengths.map((l) => LENGTH_LABEL[l]).join(" · ")}
                 </span>
@@ -212,6 +216,7 @@ export default function Generator() {
           ))}
         </div>
       </section>
+      )}
     </main>
   );
 }
