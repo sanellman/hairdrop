@@ -355,16 +355,36 @@ export default function HairDropGame() {
     return ((e.clientX - rect.left) / rect.width) * W;
   };
 
+  /*
+   * Touch: the canvas only claims horizontal gestures (touch-action: pan-y), so swiping up/down
+   * still scrolls the page and the browser cancels the pointer. A drop happens only for a press
+   * that started on the board and ended without being cancelled or turning into a vertical swipe.
+   */
+  const press = useRef<{ id: number; x: number; y: number } | null>(null);
+
   const onPress = (e: PointerEvent<HTMLCanvasElement>) => {
     unlockAudio();
-    onMove(e);
-  };
-
-  const onMove = (e: PointerEvent<HTMLCanvasElement>) => {
+    press.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
     if (game.current) game.current.aimX = toBoardX(e);
   };
 
+  const onMove = (e: PointerEvent<HTMLCanvasElement>) => {
+    // A mouse aims just by hovering; a finger aims only while pressed on the board.
+    if (e.pointerType !== "mouse" && press.current?.id !== e.pointerId) return;
+    if (game.current) game.current.aimX = toBoardX(e);
+  };
+
+  const onCancel = () => {
+    press.current = null;
+  };
+
   const onDrop = (e: PointerEvent<HTMLCanvasElement>) => {
+    const p = press.current;
+    press.current = null;
+    if (!p || p.id !== e.pointerId) return;
+    const dx = Math.abs(e.clientX - p.x);
+    const dy = Math.abs(e.clientY - p.y);
+    if (dy > 24 && dy > dx) return; // that was a scroll attempt, not a drop
     const g = game.current;
     if (!g || g.over) return;
     const now = performance.now();
@@ -382,14 +402,16 @@ export default function HairDropGame() {
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-6">
-      <header className="mb-4 text-center">
-        <p className="font-jp text-sm tracking-[0.3em] text-[#e46f9b]">ヘアドロップ</p>
-        <h1 className="mt-1 text-3xl font-semibold text-[#5b3a4b]">ดรอปกิ๊บ ♡</h1>
-        <p className="mt-1 text-sm text-[#a17f8f]">ปล่อยรูปน้องลงโหล รูปเดียวกันชนกันจะรวมร่างเป็นรูปที่ใหญ่ขึ้น รวมให้ถึงน้องเมดชุดดำ!</p>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-3 sm:py-6">
+      <header className="mb-2 text-center sm:mb-4">
+        <p className="font-jp text-xs tracking-[0.3em] text-[#e46f9b] sm:text-sm">ヘアドロップ</p>
+        <h1 className="text-2xl font-semibold text-[#5b3a4b] sm:mt-1 sm:text-3xl">ดรอปกิ๊บ ♡</h1>
+        <p className="mt-0.5 text-xs text-[#a17f8f] sm:mt-1 sm:text-sm">
+          แตะหรือลากซ้ายขวาบนโหลเพื่อปล่อย รูปเดียวกันชนกันจะรวมร่าง!
+        </p>
       </header>
 
-      <div className="mb-3 flex items-center justify-between rounded-2xl bg-white/80 px-4 py-2 shadow-sm ring-1 ring-[#f7d6e2]">
+      <div className="mb-2 flex sm:mb-3 items-center justify-between rounded-2xl bg-white/80 px-4 py-2 shadow-sm ring-1 ring-[#f7d6e2]">
         <div>
           <p className="text-xs text-[#a17f8f]">คะแนน</p>
           <p className="text-2xl font-medium text-[#5b3a4b] tabular-nums">{score}</p>
@@ -412,13 +434,20 @@ export default function HairDropGame() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[360px]">
+      {/* Board shrinks to fit the screen height, so on phones the whole game is visible without scrolling. */}
+      <div
+        className="relative mx-auto"
+        style={{ width: "min(100%, 360px, max(220px, calc((100dvh - 230px) * 2 / 3)))" }}
+      >
         <canvas
           ref={canvasRef}
-          className="block aspect-[360/540] w-full touch-none rounded-2xl shadow-[0_12px_30px_-10px_rgba(214,76,128,0.4)] select-none"
+          className="block aspect-[360/540] w-full touch-pan-y rounded-2xl shadow-[0_12px_30px_-10px_rgba(214,76,128,0.4)] select-none [-webkit-touch-callout:none] [-webkit-user-select:none]"
           onPointerMove={onMove}
           onPointerDown={onPress}
           onPointerUp={onDrop}
+          onPointerCancel={onCancel}
+          onPointerLeave={(e) => e.pointerType !== "mouse" && onCancel()}
+          onContextMenu={(e) => e.preventDefault()}
         />
         {over && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-white/75 backdrop-blur-[2px]">
