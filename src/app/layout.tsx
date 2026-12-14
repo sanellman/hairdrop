@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Itim, Mitr, Yomogi } from "next/font/google";
+import NavMenu from "@/components/NavMenu";
 import "./globals.css";
 
 const mitr = Mitr({ variable: "--font-mitr", subsets: ["thai", "latin"], weight: ["300", "400", "500"] });
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="th" className={`${mitr.variable} ${itim.variable} ${yomogi.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <NavMenu />
+        {children}
+      </body>
     </html>
   );
 }
