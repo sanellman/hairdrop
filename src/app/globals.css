@@ -29,6 +29,19 @@ body {
 
 /* ---------- Cheki motion ---------- */
 
+/* Header logo: a little hop now and then. */
+.logo-bounce {
+  animation: logo-hop 2.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes logo-hop {
+  0%, 70%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  78% { transform: translateY(0) scale(1.08, 0.92); }
+  86% { transform: translateY(-10px) rotate(-6deg) scale(0.96, 1.05); }
+  93% { transform: translateY(0) rotate(4deg) scale(1.04, 0.96); }
+}
+
 /* Pointer-follow 3D tilt (vars set from JS on .cheki-stage). */
 .cheki-stage {
   perspective: 900px;
@@ -188,6 +201,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-bounce,
   .cheki-eject,
   .cheki-develop,
   .cheki-idle,

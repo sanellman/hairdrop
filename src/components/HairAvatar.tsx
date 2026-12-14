@@ -2,13 +2,14 @@ import { useId, type ReactNode } from "react";
 import { LENGTH_LABEL, type Length, type Look } from "@/lib/hair";
 
 /*
- * The model: black hair with blunt ぱっつん bangs and face-framing side locks, big dark eyes,
- * strong pink blush, a small pout, and a lavender lace dress with a thin black ribbon.
+ * The model, drawn chibi-style like the app logo: black hair with blunt ぱっつん bangs and
+ * face-framing side locks, big glossy eyes, round pink blush, a little smile, pink hair bows,
+ * and a lavender lace dress with a thin black ribbon.
  * Only the way the hair is worn (and its length) changes between looks.
  */
 
 const HAIR = "#2a2228";
-const HAIR_STROKE = "#140e12";
+const HAIR_STROKE = "#1c161a";
 
 /** Where hair that hangs down ends, per length. */
 const HANG_END: Record<Length, number> = { short: 160, medium: 202, long: 236 };
@@ -34,7 +35,7 @@ const CAP = "M50,112 C46,62 70,46 100,46 C130,46 154,62 150,112 C146,104 140,96 
 
 /** Blunt full bangs that stop just above the lashes, with a few wispy ends. */
 const BANGS =
-  "M54,112 C50,58 74,50 100,50 C126,50 150,58 146,112 L141,104 L135,110 L127,106 L119,111 L110,107 L100,111 L90,107 L81,111 L73,106 L65,110 L59,104 Z";
+  "M55,112 C50,58 74,50 100,50 C126,50 150,58 145,112 L137,106 L128,111 L119,106 L110,111 L100,106 L90,111 L81,106 L72,111 L63,106 Z";
 
 /** A tail hanging from a tie at (tx, ty), bulging out to the left by b. Mirror it for the right side. */
 function tail(tx: number, ty: number, len: number, b: number) {
@@ -56,20 +57,19 @@ function curtain(e: number) {
 const WAVY =
   "M50,90 L80,110 L88,170 C82,185 84,200 76,215 C72,225 76,232 74,236 L44,236 C38,220 48,210 42,195 C36,178 50,165 44,148 C40,130 50,115 50,90 Z";
 
-/** A small black ribbon, matching the one on her dress. */
+/** A pink ribbon bow, like the ones in the app logo. */
 function Bow({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
     <g
       transform={`translate(${x} ${y}) scale(${s})`}
-      fill="#1f171b"
-      stroke="#0c080a"
-      strokeWidth={0.8}
+      fill="#ff6b9a"
+      stroke="#e04f80"
+      strokeWidth={0.9}
       strokeLinejoin="round"
     >
-      <path d="M0,0 L-10,-6 L-9,6 Z" />
-      <path d="M0,0 L10,-6 L9,6 Z" />
-      <path d="M-1,1 L-5,11 L-1,9 Z M1,1 L5,11 L1,9 Z" />
-      <circle r={2.8} />
+      <path d="M0,0 L-12,-8 L-11,8 Z" />
+      <path d="M0,0 L12,-8 L11,8 Z" />
+      <circle r={3.2} />
     </g>
   );
 }
@@ -391,14 +391,14 @@ function hairLayers(id: string, length: Length): Layers {
 
 /** Face-framing side locks: part of her cut, so they stay whatever the style. */
 function sideLock(length: Length) {
-  const s = length === "short" ? 152 : 164;
-  return `M55,92 C60,96 64,102 66,110 C67,128 67,146 68,${s} C64,${s - 3} 60,${s - 1} 56,${s + 2} C53,140 52,112 55,92 Z`;
+  const s = length === "short" ? 150 : 158;
+  return `M54,96 C58,104 62,116 64,128 C65,140 64,150 62,${s} C58,${s - 8} 55,${s - 20} 54,${s - 30} C52,130 52,110 54,96 Z`;
 }
 
 export default function HairAvatar({ look }: { look: Look }) {
   const gid = useId();
   const { behind, back, front, tucked } = hairLayers(look.style.id, look.length);
-  const hairProps = { fill: HAIR, stroke: HAIR_STROKE, strokeWidth: 1.6, strokeLinejoin: "round" as const };
+  const hairProps = { fill: HAIR, stroke: HAIR_STROKE, strokeWidth: 1.2, strokeLinejoin: "round" as const };
 
   return (
     <svg
@@ -427,71 +427,57 @@ export default function HairAvatar({ look }: { look: Look }) {
         <path d={CAP} />
       </g>
 
-      {/* lavender lace dress */}
-      <path d="M30,240 C33,208 60,195 100,193 C140,195 167,208 170,240 Z" fill="#cfbbe4" stroke="#a991c6" strokeWidth={1.5} />
+      {/* lavender lace dress: small chibi body tucked right under the chin */}
+      <path d="M44,240 C46,200 70,178 100,176 C130,178 154,200 156,240 Z" fill="#cfbbe4" stroke="#b7a1d2" strokeWidth={1.2} />
       <Mirror>
-        <path d="M28,240 C24,220 34,200 58,198 C68,206 70,224 64,240 Z" fill="#dacaee" stroke="#a991c6" strokeWidth={1.4} />
-        <path d="M33,216 Q48,210 64,218" fill="none" stroke="#b9a3d3" strokeWidth={1.2} />
+        <path d="M40,240 C36,214 46,192 66,190 C76,198 78,222 72,240 Z" fill="#dacaee" stroke="#b7a1d2" strokeWidth={1.2} />
       </Mirror>
       <g fill="#ffffff" opacity={0.85}>
-        <circle cx={46} cy={232} r={1.6} />
-        <circle cx={56} cy={214} r={1.4} />
-        <circle cx={150} cy={226} r={1.6} />
-        <circle cx={140} cy={210} r={1.4} />
-        <circle cx={132} cy={236} r={1.5} />
-        <circle cx={68} cy={236} r={1.5} />
+        <circle cx={52} cy={226} r={1.6} />
+        <circle cx={62} cy={206} r={1.4} />
+        <circle cx={148} cy={222} r={1.6} />
+        <circle cx={138} cy={204} r={1.4} />
+        <circle cx={128} cy={234} r={1.5} />
+        <circle cx={74} cy={234} r={1.5} />
       </g>
-      <path d="M80,193 C79,214 88,230 100,232 C112,230 121,214 120,193 Z" fill="#fffafd" stroke="#e5d6ea" strokeWidth={1.2} />
+      <path d="M84,176 C83,194 90,206 100,208 C110,206 117,194 116,176 Z" fill="#fffafd" stroke="#eadcef" strokeWidth={1} />
       <path
-        d="M80,196 C79,216 88,232 100,234 C112,232 121,216 120,196"
+        d="M84,178 C83,196 90,208 100,210 C110,208 117,196 116,178"
         fill="none"
         stroke="#ffffff"
-        strokeWidth={4}
-        strokeDasharray="0.1 5"
+        strokeWidth={3.6}
+        strokeDasharray="0.1 4.6"
         strokeLinecap="round"
       />
-      <path d="M85,192 Q92,198 100,195 Q108,198 115,192" fill="#fffafd" stroke="#e5d6ea" strokeWidth={1.2} />
-      <g fill="#1f171b" stroke="#0c080a" strokeWidth={0.8} strokeLinejoin="round">
-        <path d="M100,201 L89,195 L90,207 Z" />
-        <path d="M100,201 L111,195 L110,207 Z" />
-        <path d="M99,202 L93,232 L96,233 L100,205 Z M101,202 L107,232 L104,233 L100,205 Z" />
-        <circle cx={100} cy={201} r={2.6} />
+      <g fill="#1f171b">
+        <path d="M100,182 L90,177 L91,188 Z" />
+        <path d="M100,182 L110,177 L109,188 Z" />
+        <path d="M99,183 L95,204 L97.5,205 L100,186 Z M101,183 L105,204 L102.5,205 L100,186 Z" />
+        <circle cx={100} cy={182} r={2.4} />
       </g>
 
       <g {...hairProps}>{back}</g>
 
-      {/* neck + face */}
-      <path d="M88,150 L88,192 C94,197 106,197 112,192 L112,150 Z" fill="#fbd9c8" stroke="#ebbfa8" strokeWidth={1.2} />
-      <path
-        d="M60,105 C60,152 80,168 100,168 C120,168 140,152 140,105 C140,75 122,62 100,62 C78,62 60,75 60,105 Z"
-        fill="#ffe8dc"
-        stroke="#ebbfa8"
-        strokeWidth={1.2}
-      />
+      {/* short neck + round chibi face (same proportions as the app logo) */}
+      <path d="M90,156 L90,178 C95,182 105,182 110,178 L110,156 Z" fill="#fbd9c8" />
+      <ellipse cx={100} cy={124} rx={42} ry={40} fill="#ffe8dc" />
 
-      {/* eyes, blush */}
-      <Mirror>
-        <ellipse cx={75} cy={142} rx={9} ry={5} fill="#ff9fb6" opacity={0.6} />
-        <path d="M70,143 l3,-3.5 M74,143.5 l3,-3.5 M78,143.5 l3,-3.5" stroke="#ff7f9e" strokeWidth={1} strokeLinecap="round" opacity={0.7} />
-        <path d="M73,134 Q82,139 91,134" fill="none" stroke="#f1a5b6" strokeWidth={1.4} strokeLinecap="round" />
-        <ellipse cx={82} cy={124} rx={8} ry={10} fill="#2b1c22" />
-        <ellipse cx={82} cy={127.5} rx={6} ry={6} fill="#6a4446" />
-        <ellipse cx={82} cy={125.5} rx={3.2} ry={3.8} fill="#170e12" />
-        <path d="M72,118 Q81,110 92,116" fill="none" stroke="#1a1216" strokeWidth={2.8} strokeLinecap="round" />
-        <path d="M73,118 L68,115.5" stroke="#1a1216" strokeWidth={1.8} strokeLinecap="round" />
-        <path d="M76,133.5 L75,136 M80,134.5 L79.6,137" stroke="#3a2a30" strokeWidth={0.9} strokeLinecap="round" />
-      </Mirror>
-      <g fill="#ffffff">
-        <circle cx={85} cy={119.5} r={2.8} />
-        <circle cx={79.5} cy={129.5} r={1.3} />
-        <circle cx={121} cy={119.5} r={2.8} />
-        <circle cx={115.5} cy={129.5} r={1.3} />
+      {/* chibi face, same style as the app logo: big glossy eyes, round blush, little smile */}
+      <g fill="#2b1c22">
+        <ellipse cx={83} cy={126} rx={7.5} ry={9.5} />
+        <ellipse cx={117} cy={126} rx={7.5} ry={9.5} />
       </g>
-      {/* nose, beauty mark, small pout */}
-      <path d="M99,139 Q100,140.5 101,139" fill="none" stroke="#e0a090" strokeWidth={1.2} strokeLinecap="round" />
-      <circle cx={80} cy={148} r={0.9} fill="#6a4a4a" />
-      <path d="M95,151 Q100,148 105,151 Q100,155.5 95,151 Z" fill="#ee7b92" stroke="#d9647d" strokeWidth={0.8} />
-      <path d="M98,150.6 Q100,150 102,150.6" fill="none" stroke="#ffffff" strokeOpacity={0.7} strokeWidth={0.8} strokeLinecap="round" />
+      <g fill="#ffffff">
+        <circle cx={85.8} cy={122} r={3} />
+        <circle cx={119.8} cy={122} r={3} />
+        <circle cx={80.5} cy={130.5} r={1.2} />
+        <circle cx={114.5} cy={130.5} r={1.2} />
+      </g>
+      <g fill="#ff8fb0" opacity={0.75}>
+        <ellipse cx={73} cy={140} rx={8.5} ry={4.8} />
+        <ellipse cx={127} cy={140} rx={8.5} ry={4.8} />
+      </g>
+      <path d="M95,145 Q100,150.5 105,145" fill="none" stroke="#d9647d" strokeWidth={2.2} strokeLinecap="round" />
 
       {tucked && (
         <g fill="#ffe8dc" stroke="#ebbfa8" strokeWidth={1.2}>
@@ -509,13 +495,7 @@ export default function HairAvatar({ look }: { look: Look }) {
         )}
         <path d={BANGS} />
       </g>
-      {/* bang strands + shine */}
-      <g fill="none" stroke="#4a3b44" strokeWidth={0.9} strokeLinecap="round" opacity={0.8}>
-        <path d="M80,80 L81,108" />
-        <path d="M92,78 L90,104" />
-        <path d="M108,78 L110,104" />
-        <path d="M120,80 L119,108" />
-      </g>
+      {/* hair shine, like the logo */}
       <path d="M68,66 Q100,54 132,66" fill="none" stroke="#ffffff" strokeOpacity={0.35} strokeWidth={3} strokeLinecap="round" />
 
       {front}

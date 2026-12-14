@@ -7,7 +7,7 @@ const itim = Itim({ variable: "--font-itim", subsets: ["thai", "latin"], weight:
 const yomogi = Yomogi({ variable: "--font-yomogi", subsets: ["latin"], weight: "400", preload: false });
 
 export const metadata: Metadata = {
-  title: "สุ่มทรงผมผู้หญิง | Hair Cheki",
+  title: "ทรงไหนดีน้า~ ♡ Hair Cheki",
   description: "สุ่มทรงผมแบบเชกิ: ทวินเทล หางม้า มวย เปีย และอีกมากมาย ทั้งผมสั้น กลาง ยาว",
 };
 

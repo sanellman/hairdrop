@@ -94,9 +94,11 @@ export default function Generator() {
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-5 py-10">
       {flash > 0 && <div key={flash} className="cheki-flash pointer-events-none fixed inset-0 z-50 bg-white" />}
       <header className="mb-8 text-center">
-        <p className="font-jp text-sm tracking-[0.3em] text-[#e46f9b]">ランダムヘア・チェキ</p>
-        <h1 className="mt-1 text-3xl font-semibold text-[#5b3a4b] sm:text-4xl">สุ่มทรงผมผู้หญิง</h1>
-        <p className="mt-2 text-[#a17f8f]">กดถ่ายเชกิ แล้วดูว่าวันนี้จะได้ทรงไหน ♡</p>
+        {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG logo */}
+        <img src="/logo.svg" alt="" width={72} height={72} className="logo-bounce mx-auto mb-3 drop-shadow-[0_6px_12px_rgba(255,107,154,0.35)]" />
+        <p className="font-jp text-sm tracking-[0.3em] text-[#e46f9b]">今日はどの髪型？</p>
+        <h1 className="mt-1 text-3xl font-semibold text-[#5b3a4b] sm:text-4xl">ทรงไหนดีน้า~ ♡</h1>
+        <p className="mt-2 text-[#a17f8f]">กดถ่ายเชกิ แล้วดูว่าวันนี้น้องจะได้ทำผมทรงไหน</p>
       </header>
 
       <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[auto_minmax(0,1fr)]">
