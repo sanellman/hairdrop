@@ -66,7 +66,7 @@ function shine(c: Ctx, r: number) {
 
 export const DROP_TIERS: DropTier[] = [
   {
-    th: "เหมียวเหมียว",
+    th: "โบว์หนังดำ",
     photo: "/drop/1.jpg",
     r: 13,
     bg: "#fbf8ff",
@@ -82,7 +82,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "โบว์แดง",
+    th: "หมวกเบเร่ต์ขาว",
     photo: "/drop/2.jpg",
     r: 17,
     bg: "#fff1b8",
@@ -93,7 +93,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "มินิฮาร์ท",
+    th: "ที่คาดลูกไม้ขาว",
     photo: "/drop/3.jpg",
     r: 22,
     bg: "#ffd3e2",
@@ -104,7 +104,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "ดังโงะบนเวที",
+    th: "กิ๊บติดข้าง",
     photo: "/drop/4.jpg",
     r: 28,
     bg: "#ece2fb",
@@ -124,7 +124,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "หมวกพยาบาล",
+    th: "ผมดำชุดม่วง",
     photo: "/drop/5.jpg",
     r: 34,
     bg: "#ffe0eb",
@@ -132,7 +132,7 @@ export const DROP_TIERS: DropTier[] = [
     draw: (c, r) => bow(c, r * 0.62),
   },
   {
-    th: "โบกมือ",
+    th: "แกละโบว์ฟ้า",
     photo: "/drop/6.jpg",
     r: 41,
     bg: "#d3f3e6",
@@ -152,7 +152,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "หัวใจสีเหลือง",
+    th: "หมวกลายสก็อต",
     photo: "/drop/7.jpg",
     r: 49,
     bg: HAIR,
@@ -169,7 +169,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "ที่คาดลูกไม้",
+    th: "โบว์ดำกับกล้อง",
     photo: "/drop/8.jpg",
     r: 58,
     bg: "#d8ecff",
@@ -196,7 +196,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "หมวกหูน้องหมา",
+    th: "ที่คาดผมริมสระ",
     photo: "/drop/9.jpg",
     r: 68,
     bg: "#f6f0fd",
@@ -231,7 +231,7 @@ export const DROP_TIERS: DropTier[] = [
     },
   },
   {
-    th: "เมดชุดดำ",
+    th: "มงกุฎเจ้าหญิง",
     photo: "/drop/10.jpg",
     r: 80,
     bg: HAIR,
